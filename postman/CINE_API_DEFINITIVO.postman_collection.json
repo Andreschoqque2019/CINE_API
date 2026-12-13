@@ -1,0 +1,520 @@
+{
+  "info": {
+    "_postman_id": "4eb48caa-6330-46db-9953-4fb904c0d92f",
+    "name": "CINE_API_DEFINITIVO",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50281284",
+    "_collection_link": "https://go.postman.co/collection/50281284-4eb48caa-6330-46db-9953-4fb904c0d92f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "AUTENTICACION",
+      "item": [
+        {
+          "name": "REGISTRO",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"correo\": \"andres@gmail.com\",\r\n    \"clave\": \"andres123\",\r\n    \"nombre\": \"Andres\",\r\n    \"dni\": \"61226197\",\r\n    \"telefono\": \"969432441\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/auth/registro",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "auth",
+                "registro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOGIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const respuesta = pm.response.json();",
+                  "",
+                  "pm.collectionVariables.set(\"token\", respuesta.token);",
+                  "pm.collectionVariables.set(\"refreshToken\", respuesta.refreshToken);",
+                  "",
+                  "console.log(\"TOKEN GUARDADO\");",
+                  "console.log(\"REFRESH TOKEN GUARDADO\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"correo\": \"admin@cine.com\",\r\n    \"clave\": \"Admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LOGOUT",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"refreshToken\": \"{{refreshToken}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "YO",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5266/api/auth/yo",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "auth",
+                "yo"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TICKETS",
+      "item": [
+        {
+          "name": "LISTAR-TICKETS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5266/api/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LISTAR-TICKET-ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5266/api/tickets/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "LISTAR-TICKETS-CLIENTE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5266/api/tickets/1/ticketscliente",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets",
+                "1",
+                "ticketscliente"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREAR-TICKET",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"clienteId\": 1,\r\n  \"peliculaId\": 1,\r\n  \"fechaFuncion\": \"2026-12-05T18:30:00\",\r\n  \"sala\": \"Sala 1\",\r\n  \"asiento\": \"F7\",\r\n  \"precio\": 15\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ACTUALIZAR-TICKET",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"clienteId\": 3,\r\n  \"peliculaId\": 2,\r\n  \"fechaFuncion\": \"2026-10-10T18:00:00\",\r\n  \"sala\": \"Sala 9\",\r\n  \"asiento\": \"G1\",\r\n  \"precio\": 45.90\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/tickets/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ELIMINAR-TICKET",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5266/api/tickets/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ERRORES",
+      "item": [
+        {
+          "name": "ERROR-TICKET-NO-EXISTE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5266/api/tickets/99999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets",
+                "99999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CONFLICTO-ENCONTRADO",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"clienteId\": 1,\r\n  \"peliculaId\": 1,\r\n  \"fechaFuncion\": \"2026-12-05T18:30:00\",\r\n  \"sala\": \"Sala 1\",\r\n  \"asiento\": \"F7\",\r\n  \"precio\": 15\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SOLI-INVALIDA",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"clienteId\": 1,\r\n  \"peliculaId\": 1,\r\n  \"fechaFuncion\": \"2026-12-05T18:30:00\",\r\n  \"sala\": \"Sala 1\",\r\n  \"asiento\": \"Z99\",\r\n  \"precio\": 15\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NO-AUTENTICADO",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n  \"clienteId\": 3,\r\n  \"peliculaId\": 2,\r\n  \"fechaFuncion\": \"2026-10-10T18:00:00\",\r\n  \"sala\": \"Sala 9\",\r\n  \"asiento\": \"G1\",\r\n  \"precio\": 35.90\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NO-AUTORIZADO",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n  \"clienteId\": 3,\r\n  \"peliculaId\": 2,\r\n  \"fechaFuncion\": \"2026-10-10T18:00:00\",\r\n  \"sala\": \"Sala 9\",\r\n  \"asiento\": \"G1\",\r\n  \"precio\": 35.90\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "tickets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREDENCIALES-INVALIDAS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"correo\": \"admin@cine.com\",\r\n  \"clave\": \"claveincorrecta\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TOKEN-REFRESH-INVALIDO",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"refreshToken\": \"ESTE-TOKEN-ES-INVALIDO\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5266/api/auth/refresh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5266",
+              "path": [
+                "api",
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    }
+  ]
+}
