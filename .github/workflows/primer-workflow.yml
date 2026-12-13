@@ -1,0 +1,24 @@
+name: Mi Primer Workflow en git acctions
+
+# Cuándo se ejecuta (al hacer push o pull request a la rama main)
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verificar:
+    # Máquina virtual donde correra el proceso
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Descarga el código de tu repositorio en la máquina virtual
+      - name: Obtener código
+        uses: actions/checkout@v4
+
+      # 2. Ejecuta un comando de prueba
+      - name: Saludar y listar archivos
+        run: |
+          echo "¡Hola! Mi primer workflow está funcionando."
+          ls -la
